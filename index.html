@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AR Chair</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <div id="hint">
+    <strong>Point your camera at the Hiro marker</strong>
+    <span>Allow camera access when asked</span>
+  </div>
+  <div id="status" aria-live="polite">Loading chair model…</div>
+
+  <a-scene embedded vr-mode-ui="enabled: false"
+           renderer="logarithmicDepthBuffer: true; colorManagement: true"
+           arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;">
+
+    <a-assets timeout="30000">
+      <a-asset-item id="chair-model" src="models/chair.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Default Hiro marker. To use your team's custom marker, see README. -->
+    <a-marker preset="hiro" id="marker">
+      <!-- target-size = the chair's longest side, in marker units (marker = 1 unit wide) -->
+      <a-entity id="chair" gltf-model="#chair-model" fit-to-marker="targetSize: 1.2"></a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>
