@@ -1,0 +1,11 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+#hint, #status {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 10;
+  color: #fff; background: rgba(0,0,0,.6); border-radius: 12px;
+  padding: 10px 16px; text-align: center; font-size: 14px; max-width: 90%;
+}
+#hint { top: 14px; display: flex; flex-direction: column; gap: 2px; }
+#hint span { font-size: 12px; opacity: .8; }
+#status { bottom: 20px; }
+#status.hidden { display: none; }
+#status.error { background: rgba(180,30,30,.9); }
